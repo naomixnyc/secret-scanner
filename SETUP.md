@@ -40,3 +40,17 @@ Only allowlist verified false positives — never use this to silence a real fin
 1. Open a PR that adds a line to `test_repo_samples/fake_secrets.py`, or paste a new fake secret elsewhere.
 2. Watch the Action run — SecretGuard should comment on the PR and the check should fail.
 3. Remove the secret and push again — the comment should update to a passing state and the check should go green.
+
+## 7. Testing Notes
+
+When testing detection manually, avoid using AWS's official documentation
+example key (`AKIAIOSFODNN7EXAMPLE`) — Gitleaks' default ruleset explicitly
+allowlists this specific value since it appears constantly in legitimate
+docs/tutorials, so it will never trigger a finding.
+
+Use a fake key that matches the real AWS format (`AKIA` + 16 characters)
+but isn't a known example, e.g.:
+
+```python
+TEST_KEY = "AKIATESTFAKEKEYABCDE"
+```

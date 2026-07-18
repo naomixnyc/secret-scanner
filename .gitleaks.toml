@@ -1,0 +1,23 @@
+title = "SecretGuard Gitleaks Config"
+
+# Extend Gitleaks' default, actively-maintained ruleset (AWS keys, GitHub tokens,
+# private keys, generic API keys, database connection strings, etc.)
+[extend]
+useDefault = true
+
+# Custom rule: catches fake/example internal tokens used in this repo's own
+# demo/test files, and demonstrates the ability to extend Gitleaks with
+# organization-specific secret patterns (a common real-world need).
+[[rules]]
+id = "internal-token-example"
+description = "Internal-style token pattern (custom rule for demo purposes)"
+regex = '''INTERNAL_TOKEN_[A-Z0-9]{20}'''
+tags = ["custom", "internal"]
+
+# Allowlist: prevents SecretGuard from flagging its own intentionally-fake
+# demo secrets in test_repo_samples/ as if they were real findings requiring
+# rotation. Real projects would list verified false positives here instead.
+[allowlist]
+paths = [
+  '''test_repo_samples/fake_secrets\.py''',
+]
